@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Ignatius Class of 2025-2026</title>
+    <style>
+        /* --- CSS STYLES (Cream / Beige Theme) --- */
+        :root {
+            --primary-color: #5D4037;    /* Warm Brown (Subtle) */
+            --cream: #FDFCF0;            /* Main Background */
+            --beige: #F5F0E1;            /* Card Background */
+            --gold: #C9A959;             /* Accent Gold/Bronze */
+            --sand: #E8DCC5;             /* Light Accent */
+            --text-color: #4A4A4A;        /* Dark Gray */
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cream);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .logo {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--gold); }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            bottom: -5px;
+            left: 0;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary-color); }
+
+        /* Cool Banner Intro */
+        .banner {
+            position: relative;
+            height: 85vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+        }
+
+        /* Animated Shapes in Background */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--sand);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--gold);
+            opacity: 0.2;
+            bottom: -50px;
+            right: -50px;
+            animation-delay: 1s;
+        }
+
+        .shape-3 {
+            width: 200px;
+            height: 200px;
+            background: var(--primary-color);
+            opacity: 0.1;
+            top: 50%;
+            left: 20%;
+            animation-delay: 2s;
+        }
+
+        .shape-4 {
+            width: 150px;
+            height: 150px;
+            background: var(--gold);
+            opacity: 0.3;
+            top: 20%;
+            right: 15%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Banner Content */
+        .banner-content {
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .year-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            animation: slideDown 1s ease-out;
+        }
+
+        .banner h1 {
+            font-size: 5rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            margin-bottom: 15px;
+            line-height: 1.1;
+            animation: zoomIn 1.2s ease-out;
+        }
+
+        .banner h1 span {
+            display: block;
+            color: var(--gold);
+            font-size: 3rem;
+            letter-spacing: 15px;
+        }
+
+        .banner p {
+            font-size: 1.4rem;
+            color: var(--text-color);
+            margin-top: 20px;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.8s forwards;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        .scroll-down span {
+            display: block;
+            width: 25px;
+            height: 40px;
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .scroll-down span::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            animation: scrollDot 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes scrollDot {
+            0%, 100% { opacity: 1; top: 8px; }
+            50% { opacity: 0.3; top: 20px; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Photo Gallery Section */
+        .gallery-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+        }
+
+        .section-title span {
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--gold);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Filter Buttons */
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .filter-btn {
+            padding: 12px 28px;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 30px;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(93, 64, 55, 0.3);
+        }
+
+        /* The Stacked Photos Grid */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .photo-card {
+            background: var(--white);
+            padding: 12px 12px 45px 12px;
+            box-shadow: 8px 8px 25px rgba(93, 64, 55, 0.12);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid var(--sand);
+            transform: rotate(0deg);
+        }
+
+        /* Stacked look rotations */
+        .photo-card:nth-child(4n+1) { transform: rotate(-2deg); }
+        .photo-card:nth-child(4n+2) { transform: rotate(1.5deg); }
+        .photo-card:nth-child(4n+3) { transform: rotate(-1deg); }
+        .photo-card:nth-child(4n+4) { transform: rotate(2deg); }
+
+        .photo-card:hover {
+            transform: scale(1.08) rotate(0deg) !important;
+            z-index: 10;
+            box-shadow: 15px 15px 35px rgba(93, 64, 55, 0.2);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .photo-caption {
+            text-align: center;
+            margin-top: 12px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+
+        .category-tag {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--white);
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .banner h1 { font-size: 3rem; letter-spacing: 5px; }
+            .banner h1 span { font-size: 2rem; letter-spacing: 8px; }
+            .shape { display: none; }
+            .filters { gap: 10px; }
+            .filter-btn { padding: 10px 20px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">St. Ignatius <span>2025-26</span></div>
+        <div class="nav-links">
+            <a href="#gallery">Memories</a>
+            <a href="#footer">About</a>
+        </div>
+    </nav>
+
+    <!-- Cool Banner Intro -->
+    <header class="banner">
+        <!-- Floating Shapes -->
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+
+        <div class="banner-content">
+            <div class="year-badge">Welcome Class of</div>
+            <h1>2025 <span>- 2026</span></h1>
+            <p>"We leave having received more than we came for."</p>
+        </div>
+
+        <div class="scroll-down" onclick="document.getElementById('gallery').scrollIntoView({behavior: 'smooth'})">
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <h2 class="section-title">Our Memories<span></span></h2>
+        
+        <!-- Filter Tabs -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterSelection('all')">All Photos</button>
+            <button class="filter-btn" onclick="filterSelection('funny')">Funny</button>
+            <button class="filter-btn" onclick="filterSelection('retreat')">Retreats</button>
+            <button class="filter-btn" onclick="filterSelection('class')">Class</button>
+            <button class="filter-btn" onclick="filterSelection('grad')">Graduation</button>
+        </div>
+
+        <!-- Photos Container -->
+        <div class="photo-grid">
+            
+            <!-- Funny Pics -->
+            <div class="photo-card filter-item funny">
+                <div class="category-tag">Funny</div>
+                <img src="https://images.unsplash.com/photo-1543836591-44e7d362a1d2?q=80&w=600&auto=format&fit=crop" alt="Funny Moment">
+                <div class="photo-caption">When the teacher left the room...</div>
+            </div>
+            
+            <div class="photo-card filter-item funny">
+                <div class="category-tag">Funny</div>
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=600&auto=format&fit=crop" alt="Funny Friends">
+                <div class="photo-caption">Besties being weird 😝</div>
+            </div>
+
+            <!-- Retreat Pics -->
+            <div class="photo-card filter-item retreat">
+                <div class="category-tag">Retreat</div>
+                <img src="https://images.unsplash.com/photo-1529156069899-4998db6cad7c?q=80&w=600&auto=format&fit=crop" alt="Retreat">
+                <div class="photo-caption">Retreat 2025 - bonding time</div>
+            </div>
+
+            <div class="photo-card filter-item retreat">
+                <div class="category-tag">Retreat</div>
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=600&auto=format&fit=crop" alt="Campfire">
+                <div class="photo-caption">Night campfires 🔥</div>
+            </div>
+
+            <!-- Class Pics -->
+            <div class="photo-card filter-item class">
+                <div class="category-tag">Class</div>
+                <img src="https://images.unsplash.com/photo-1525921429632-1288db1bfb9f?q=80&w=600&auto=format&fit=crop" alt="Classroom">
+                <div class="photo-caption">Library study session</div>
+            </div>
+            
+            <div class="photo-card filter-item class">
+                <div class="category-tag">Class</div>
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=600&auto=format&fit=crop" alt="Sports">
+                <div class="photo-caption">Spirit Week Win! 🏆</div>
+            </div>
+
+            <!-- Graduation Pics -->
+            <div class="photo-card filter-item grad">
+                <div class="category-tag">Grad</div>
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=600&auto=format&fit=crop" alt="Diploma">
+                <div class="photo-caption">We made it! 🎓</div>
+            </div>
+
+            <div class="photo-card filter-item grad">
+                <div class="category-tag">Grad</div>
+                <img src="https://images.unsplash.com/photo-1524178232363-1eb2e0758561?q=80&w=600&auto=format&fit=crop" alt="Ceremony">
+                <div class="photo-caption">Class of 2026 🌟</div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="footer">
+        <p>St. Ignatius High School</p>
+        <p>Class of 2025-2026 | Created by Students, for Students</p>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+        
+        function filterSelection(category) {
+            var items = document.getElementsByClassName("filter-item");
+            var buttons = document.getElementsByClassName("filter-btn");
+
+            // Handle Button Active State
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+                if (buttons[i].getAttribute("onclick").includes(category)) {
+                    buttons[i].classList.add("active");
+                }
+            }
+
+            // Show or Hide Images
+            if (category == "all") category = "";
+            for (var i = 0; i < items.length; i++) {
+                items[i].style.display = "none"; 
+                if
